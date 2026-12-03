@@ -3,6 +3,29 @@
 All notable changes to the Oakallow MCP server listing are documented here. Versions
 match the `version` field in `server.json`.
 
+## 1.5.0
+
+- **OakGuard: an approved call runs once, with exactly the approved arguments.** After a
+  human approves, call the tool again with the same arguments and it runs one time.
+  Different arguments need a new approval. If an attempt does not go through (the call
+  never reached your server, your server rate-limited it, or it marked the error
+  `oakallow/retryable`), call again with the same arguments within 15 minutes, up to 3
+  attempts. Any other refusal from your server is final. While an attempt is still
+  running, a second call is told so instead of running twice.
+- **Your server can see what was approved.** Every forwarded call carries `_meta` with
+  `oakallow/reference`, `oakallow/approved`, `oakallow/args_hash`, `oakallow/initiator` and
+  `oakallow/approver`. A server that answers with `_meta["oakallow/executed"]` (the same
+  reference and its own execution id) confirms the run, and the REF is marked complete.
+- **Keyed parameter fingerprints.** A receipt's `params_hash` is now `pf1_` followed by an
+  HMAC-SHA256 of the canonical parameters under a key specific to your organization. It
+  cannot be reversed or tested by guessing outside oakallow, and the same parameters
+  fingerprint differently in different orgs. Compare it with the value on the Proof page
+  instead of recomputing it. Receipts signed before this release keep a plain SHA-256 and
+  still verify.
+- **Receipt wording.** The README now says what a receipt is: proof of a decision, checked
+  by oakallow with a key that never leaves its servers, and never a pass to act. It no
+  longer calls receipts or run tokens single-use.
+
 ## 1.4.1
 
 - **Approval lists work without an org id.** `list_approvals_waiting_for_me` and

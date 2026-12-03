@@ -6,7 +6,7 @@ Runtime permission, approval, and audit governance for AI agent tool execution.
 
 Oakallow is a hosted remote MCP server. It sits between an agent and the actions it
 wants to take, so that a specific action can be checked, gated behind human approval when
-it is risky, authorized with a single-use signed token, and recorded in an immutable audit
+it is risky, signed with an HMAC decision receipt, and recorded in an immutable audit
 log, at the moment of execution.
 
 - **Website:** https://oakallow.com
@@ -128,10 +128,20 @@ The response is one of `allowed` (run the action on its own connector), `require
 
 Every permission decision on an approved tool returns a **signed decision receipt**,
 whatever the verdict: `allowed`, `requires_approval`, and `disabled` are all signed the
-same way. The receipt is an HMAC-SHA256 signature over the decision, the tool, a hash of
-the call's parameters, the tenant, resource, method, and org, and it is stored so the
-decision can be re-verified later. A `disabled` receipt is the proof that oakallow blocked
-the action.
+same way. The receipt is an HMAC-SHA256 signature over the decision, the tool, a
+fingerprint of the call's parameters, the tenant, resource, method, and org, and it is
+stored so the decision can be re-verified later. A `disabled` receipt is the proof that
+oakallow blocked the action.
+
+- **The parameters fingerprint is keyed.** `params_hash` is `pf1_` followed by an
+  HMAC-SHA256 under a key specific to your organization, so nobody outside oakallow can
+  reverse it or confirm a guess (such as an email address) against it. Compare it with the
+  value on the Proof page rather than recomputing it.
+- **Checked by oakallow.** The signing key never leaves oakallow's servers. Owners and
+  admins re-verify any REF on the Proof page in the dashboard; a receipt cannot be checked
+  offline.
+- **Proof, not a pass.** A receipt is marked valid for 5 minutes from signing and still
+  re-verifies as proof after that. It is never a grant to act.
 
 If a decision cannot be signed or recorded, the check fails closed: oakallow returns no
 verdict rather than one it cannot prove.
@@ -149,7 +159,13 @@ becomes the transport to them instead:
 - **Tools appear under their real names and schemas** in `tools/list`. Newly discovered
   tools land as drafts that require approval until an admin enables them.
 - **A call is forwarded only after it is allowed** by the permission rules or approved by
-  a human. Each approval rides downstream exactly once.
+  a human. An approved call runs once, with exactly the approved arguments. An attempt
+  that does not go through (never sent, rate-limited, or marked `oakallow/retryable` by
+  your server) can be retried with the same arguments within 15 minutes, up to 3 attempts.
+- **Your server sees what was approved.** Forwarded calls carry `_meta` with
+  `oakallow/reference`, `oakallow/approved`, `oakallow/args_hash`, `oakallow/initiator` and
+  `oakallow/approver`. Answer with `_meta["oakallow/executed"]` (the same reference and your
+  execution id) to confirm the run.
 - **Payloads pass through but are not kept.** oakallow carries the request and response
   over TLS on both legs and does not store or log them. Receipts and the audit log
   record the decision, not the data.
@@ -245,9 +261,11 @@ was reported, and it does not run your tools or receive your tool parameters bey
 PII-scrubbed reason. For OakGuard gateway tools, it is the transport for approved calls
 but still keeps none of the payloads.
 
-Outside MCP, the REST API (`POST /v1/tokens/mint`) can also mint a single-use,
-HMAC-signed run token that binds the tool and its parameters, for your backend to verify
-before executing.
+Outside MCP, the REST API (`POST /v1/tokens/mint`) can also mint a time-limited,
+HMAC-signed run token that binds the tool and its parameters. Pass its id when you log the
+execution so the audit row records which token the run used. Signatures are checked by
+oakallow (the Proof page in the dashboard), not offline: the signing key never leaves
+oakallow's servers.
 
 ## License
 
