@@ -14,6 +14,10 @@ log, at the moment of execution.
 - **OAuth 2.1 compliance:** https://oakallow.com/docs/oauth
 - **MCP protocol details:** https://oakallow.com/docs/mcp
 
+Writing code that calls oakallow? Add the read-only docs MCP server at
+`https://docs.oakallow.io/mcp` so your code assistant can search the oakallow API docs. It
+needs no sign-in. See [oakallow/oakallow-docs-mcp](https://github.com/oakallow/oakallow-docs-mcp).
+
 ## What this connector is for
 
 Oakallow injects a governance checkpoint into a workflow that may also use other
