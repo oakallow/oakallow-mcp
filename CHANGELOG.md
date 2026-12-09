@@ -1,7 +1,12 @@
 # Changelog
 
-All notable changes to the Oakallow MCP server listing are documented here. Versions
+All notable changes to the oakallow MCP listing are documented here. Versions
 match the `version` field in `server.json`.
+
+## 1.5.1
+
+- **Name: oakallow MCP.** The listing title is now "oakallow MCP", and the server reports that title when a client connects. The brand is written lowercase, as oakallow and oakGuard, throughout this repository.
+- **Docs server.** The README points developers to the read-only oakallow docs MCP server at `https://docs.oakallow.io/mcp`.
 
 ## 1.5.0
 

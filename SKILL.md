@@ -21,7 +21,7 @@ license: MIT
 
 oakallow is a hosted remote MCP server that sits between an agent and the
 actions it wants to take. For direct tools it does not run your tools or receive
-your tool parameters; for OakGuard gateway tools it forwards approved calls
+your tool parameters; for oakGuard gateway tools it forwards approved calls
 without storing them. It governs the moment of execution: it checks whether a specific
 action is permitted, gates risky or irreversible actions behind human approval,
 and records an immutable audit row.
@@ -147,7 +147,7 @@ another system or could be risky or irreversible.
      action; offer to re-request if the user still wants it.
 
 5. **Perform the action.** For a direct tool, run it on the customer's own
-   system/connector (oakallow does not execute customer tools). For an OakGuard
+   system/connector (oakallow does not execute customer tools). For an oakGuard
    gateway tool, call the same tool through oakallow again: oakallow claims the
    approval and forwards the call to the customer's MCP server. Either way, each
    approval authorizes exactly one execution, and oakallow records an immutable
@@ -156,7 +156,7 @@ another system or could be risky or irreversible.
 ## Arguments on governed tools
 
 Customer-defined tools appear in `tools/list` alongside the five standard tools.
-A direct tool accepts two optional arguments; an OakGuard gateway tool accepts its
+A direct tool accepts two optional arguments; an oakGuard gateway tool accepts its
 real downstream arguments plus the same oakallow fields:
 
 - **`reason`**: a short, non-sensitive summary of why you are calling it. This is
@@ -187,9 +187,9 @@ decision, the check fails closed: you get no verdict rather than an unproven one
 Surface the receipt reference to the user alongside the outcome; it is how they
 can later prove what was allowed or blocked.
 
-## OakGuard gateway tools
+## oakGuard gateway tools
 
-An org can register its own MCP servers with oakallow (OakGuard). Their tools
+An org can register its own MCP servers with oakallow (oakGuard). Their tools
 show up in `tools/list` under their real names and schemas, and oakallow becomes
 the transport to them: a call is forwarded to the downstream server only after
 the permission check says `allowed` or a human has approved the `REF-…`. oakallow

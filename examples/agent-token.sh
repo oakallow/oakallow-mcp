@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Oakallow MCP with an autonomous-agent token (illustrative)
+# oakallow MCP with an autonomous-agent token (illustrative)
 #
 # An agent that runs with no human to complete an OAuth sign-in authenticates to the
 # same endpoint with a pre-issued `oak_agent_` bearer token. An org owner or admin

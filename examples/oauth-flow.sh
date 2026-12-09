@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Oakallow MCP OAuth 2.1 flow walkthrough (illustrative)
+# oakallow MCP OAuth 2.1 flow walkthrough (illustrative)
 #
 # This shows the discovery + authorization-code-with-PKCE shape that an MCP client
 # performs for you automatically. You normally never run this by hand; your MCP host
@@ -34,7 +34,7 @@ echo "challenge: ${CHALLENGE}"
 
 echo
 echo "== 4. Authorize (open in a browser) =="
-echo "Open the URL below, sign in to Oakallow, and approve the scopes."
+echo "Open the URL below, sign in to oakallow, and approve the scopes."
 echo "After approval you are redirected to your client's redirect_uri with ?code=..."
 cat <<EOF
 ${BASE}/authorize?response_type=code\\

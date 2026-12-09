@@ -1,6 +1,6 @@
 # Security Policy
 
-Oakallow is a security product, so we take reports about it seriously. Thank you for
+oakallow is a security product, so we take reports about it seriously. Thank you for
 helping keep agents and the people who approve their actions safe.
 
 ## Reporting a vulnerability
@@ -36,7 +36,7 @@ In scope:
 4. Approval flows: anything that lets an action run without the required human approval,
    lets an approval be reused, or lets an agent approve its own request.
 5. Signed decision receipts: forging, altering, or replaying a receipt.
-6. OakGuard gateway: anything that exposes stored downstream credentials or leaks
+6. oakGuard gateway: anything that exposes stored downstream credentials or leaks
    request or response payloads.
 7. The oakallow dashboard and mobile apps.
 
@@ -45,7 +45,7 @@ Out of scope:
 1. Denial of service, load testing, or volumetric attacks.
 2. Social engineering, phishing, or physical attacks against oakallow staff or customers.
 3. Vulnerabilities in a customer's own MCP servers or tools, including servers a
-   customer has connected through OakGuard. Report those to the server's owner.
+   customer has connected through oakGuard. Report those to the server's owner.
 4. Reports that only show missing best-practice headers or software version banners,
    with no demonstrated impact.
 
@@ -57,7 +57,7 @@ scanners against the production endpoint at a volume that could affect other use
 
 ## Supported versions
 
-Oakallow is a hosted service, so there is a single supported version: the one running at
+oakallow is a hosted service, so there is a single supported version: the one running at
 `https://api.oakallow.io/mcp`. Fixes are deployed there directly; there is nothing to
 upgrade on your side. This repository holds the public listing and documentation, not the
 server source.

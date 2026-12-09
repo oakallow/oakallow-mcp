@@ -1,10 +1,10 @@
-# Oakallow MCP Server
+# oakallow MCP
 
 [![CI](https://github.com/oakallow/oakallow-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/oakallow/oakallow-mcp/actions/workflows/ci.yml)
 
 Runtime permission, approval, and audit governance for AI agent tool execution.
 
-Oakallow is a hosted remote MCP server. It sits between an agent and the actions it
+oakallow is a hosted remote MCP server. It sits between an agent and the actions it
 wants to take, so that a specific action can be checked, gated behind human approval when
 it is risky, signed with an HMAC decision receipt, and recorded in an immutable audit
 log, at the moment of execution.
@@ -20,16 +20,16 @@ needs no sign-in. See [oakallow/oakallow-docs-mcp](https://github.com/oakallow/o
 
 ## What this connector is for
 
-Oakallow injects a governance checkpoint into a workflow that may also use other
+oakallow injects a governance checkpoint into a workflow that may also use other
 connectors. An agent does its investigative work (for example, looking up an account
-through another connector), forms a recommendation, and calls Oakallow to **request**
-approval for the action. A human approver then decides in the Oakallow dashboard or mobile
+through another connector), forms a recommendation, and calls oakallow to **request**
+approval for the action. A human approver then decides in the oakallow dashboard or mobile
 app, under enforced multi-factor authentication.
 
 The connector is a **requester and pass-through**, not a decider:
 
 - It can list your tools, check permissions, request approvals, return a signed receipt for
-  every decision, and, for servers connected through the OakGuard gateway, forward a call
+  every decision, and, for servers connected through the oakGuard gateway, forward a call
   once it is approved.
 - It cannot approve or deny on a human's behalf. Decisions happen on a separate,
   MFA-bound surface (the oakallow app, the dashboard, or the oakallow confirm page that
@@ -48,7 +48,7 @@ The connector is a **requester and pass-through**, not a decider:
 \* `check_permission` returns a read-only verdict only. It does NOT create an approval or
 a reference. (The approval and its `REF-…` are created when you call the gated tool itself
 through oakallow.) It does have one side effect by design: checking an unregistered tool
-makes Oakallow auto-create a gated draft entry for it (with conservative, fail-closed
+makes oakallow auto-create a gated draft entry for it (with conservative, fail-closed
 defaults) so the eventual call is governed and the owner can triage it from the dashboard.
 This is intentional: an unknown tool is never silently trusted.
 
@@ -75,7 +75,7 @@ Copilot Chat shows the text (read-only); approve from a card in Cowork.
 
 ## Choosing an organization
 
-An Oakallow account can have more than one organization, and each org sets its own tools,
+An oakallow account can have more than one organization, and each org sets its own tools,
 permission rules, approvers, and alert paths. So an action must be checked against the
 **right** org, because that is what determines who gets asked to approve and under which rules.
 
@@ -110,7 +110,7 @@ arguments, plus `org` as above:
 
 | Argument | Purpose |
 |----------|---------|
-| `reason` | Short, non-sensitive summary of why the call is being made. This is what the human approver reads. Oakallow redacts SSN, card, email, phone, and address patterns before storing it. |
+| `reason` | Short, non-sensitive summary of why the call is being made. This is what the human approver reads. oakallow redacts SSN, card, email, phone, and address patterns before storing it. |
 | `agent` | An identifier for the calling agent (a name, code, or number). The org's governance report uses it to show which agent submitted each call instead of attributing everything to the signed-in account. Send the same value consistently. Ignored when the caller authenticates with an `oak_agent_` token, whose own identity is used. |
 | `oakallow_resource` | The resource this call acts on (its external id in oakallow). |
 | `oakallow_method` | The method name, as set up in oakallow. |
@@ -150,10 +150,10 @@ oakallow blocked the action.
 If a decision cannot be signed or recorded, the check fails closed: oakallow returns no
 verdict rather than one it cannot prove.
 
-## OakGuard gateway
+## oakGuard gateway
 
 By default oakallow is a checkpoint beside your tools: it decides, and you execute.
-**OakGuard** lets an org register its own MCP servers with oakallow so that oakallow
+**oakGuard** lets an org register its own MCP servers with oakallow so that oakallow
 becomes the transport to them instead:
 
 - **OAuth 2.1 is mandatory downstream.** Registration is refused unless the server
@@ -174,7 +174,7 @@ becomes the transport to them instead:
   over TLS on both legs and does not store or log them. Receipts and the audit log
   record the decision, not the data.
 
-Servers are registered, paused, and revoked from the OakGuard tab in the dashboard.
+Servers are registered, paused, and revoked from the oakGuard tab in the dashboard.
 
 ## Resources
 
@@ -204,7 +204,7 @@ human-driven client, or an `oak_agent_` bearer token for an autonomous agent (se
 
 For the human-driven OAuth path, add `https://api.oakallow.io/mcp` as a custom connector
 in your MCP client (Claude, Claude Desktop, Cowork, ChatGPT, or any Streamable HTTP MCP
-host). You will be redirected to sign in to Oakallow and approve the requested scopes:
+host). You will be redirected to sign in to oakallow and approve the requested scopes:
 
 - `mcp:read`: list tools, view pending approvals, check permissions, read activity.
 - `mcp:write`: create approval requests and mint run tokens.
@@ -249,20 +249,20 @@ pattern for a real request.
 
 ## How a governed call works
 
-1. The agent calls the tool through Oakallow with its credential, a `reason`, and its
+1. The agent calls the tool through oakallow with its credential, a `reason`, and its
    `agent` id.
-2. Oakallow resolves the permission rule for the specific tool, tenant, and resource, and
+2. oakallow resolves the permission rule for the specific tool, tenant, and resource, and
    signs a decision receipt for the verdict.
 3. If the action is allowed, the agent performs it: on its own connector for a direct
-   tool, or Oakallow forwards it for an OakGuard gateway tool.
+   tool, or oakallow forwards it for an oakGuard gateway tool.
 4. If approval is required, an approval request is created, a human is notified, and the
    agent receives a `REF-…` to poll. Once a human approves under MFA, the action runs
    exactly once.
-5. Oakallow writes an immutable audit row capturing the outcome.
+5. oakallow writes an immutable audit row capturing the outcome.
 
-For direct tools, Oakallow lives outside the execution path: it governs and records what
+For direct tools, oakallow lives outside the execution path: it governs and records what
 was reported, and it does not run your tools or receive your tool parameters beyond a
-PII-scrubbed reason. For OakGuard gateway tools, it is the transport for approved calls
+PII-scrubbed reason. For oakGuard gateway tools, it is the transport for approved calls
 but still keeps none of the payloads.
 
 Outside MCP, the REST API (`POST /v1/tokens/mint`) can also mint a time-limited,

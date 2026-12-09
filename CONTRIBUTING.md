@@ -1,10 +1,10 @@
 # Contributing
 
-Thanks for your interest in Oakallow.
+Thanks for your interest in oakallow.
 
 ## What this repository is
 
-This repository is the public listing for the Oakallow MCP server. It holds the files that
+This repository is the public listing for oakallow MCP. It holds the files that
 describe and connect to the hosted server:
 
 1. `server.json`, the MCP Registry entry for `io.github.oakallow/oakallow`.
